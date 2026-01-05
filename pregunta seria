@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregunta seria ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe4e1;
+            overflow: hidden; /* Evita que aparezcan barras de scroll al moverse el botón */
+        }
+
+        h1 {
+            color: #d1105a;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* El botón SI tiene una transición para que se vea cómo se mueve */
+        #btn-si {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute; /* Importante para que se mueva libremente */
+            transition: all 0.3s ease; /* Esto hace que "corra" de un lugar a otro */
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #btn-no {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background-color: #b0b0b0;
+            color: white;
+            z-index: 50;
+            /* El botón NO se queda en una posición fija debajo del título */
+            margin-top: 100px;
+        }
+
+        .corazon {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: flotar 5s linear infinite;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Me quieres? ❤️</h1>
+
+    <button id="btn-si" style="top: 55%; left: 40%;">Sí</button>
+    
+    <button id="btn-no">No</button>
+
+    <script>
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+
+        // Función para mover el botón SÍ a un lugar aleatorio
+        const moverBoton = () => {
+            // Calculamos el ancho y alto disponible restando el tamaño del botón
+            // para que no se salga de los bordes
+            const width = window.innerWidth - btnSi.clientWidth;
+            const height = window.innerHeight - btnSi.clientHeight;
+
+            const x = Math.floor(Math.random() * width);
+            const y = Math.floor(Math.random() * height);
+
+            btnSi.style.left = `${x}px`;
+            btnSi.style.top = `${y}px`;
+        };
+
+        // Se mueve cuando el mouse intenta tocarlo
+        btnSi.addEventListener('mouseenter', moverBoton);
+        
+        // Por si acaso logra darle click (muy difícil), también se mueve
+        btnSi.addEventListener('click', moverBoton);
+
+        // Mensaje del botón fijo
+        btnNo.addEventListener('click', () => {
+            alert('¡Yo también te quiero mucho! 😍 Sabía que elegirías este botón.');
+        });
+
+        // Corazones flotantes
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerHTML = '❤️';
+            corazon.style.left = Math.random() * 100 + "vw";
+            const duracion = Math.random() * 3 + 2;
+            corazon.style.animationDuration = duracion + "s";
+            document.body.appendChild(corazon);
+            setTimeout(() => { corazon.remove(); }, duracion * 1000);
+        }
+        setInterval(crearCorazon, 300);
+    </script>
+
+</body>
+</html>
